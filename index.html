@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b24">
+<meta name="description" content="Our First Christmas Together — a little world made with love.">
+<title>Our First Christmas Together ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#102b24;--forest2:#173b30;--pine:#245342;--red:#8e2938;--red2:#b34350;--cream:#fff8e9;--gold:#e4bd70;--ink:#26352d;--muted:#b9c9bd;--paper:#f8f2e6;--shadow:0 22px 70px #061b154f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit}.hidden{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.flake{position:absolute;top:-15px;color:#fff9e9;opacity:.72;animation:fall linear infinite;text-shadow:0 0 8px #fff8}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 30%,#285744 0,#15392e 48%,#091f19 100%);transition:opacity .9s,visibility .9s}
+.gate-card{width:min(440px,100%);padding:42px 30px;text-align:center;border:1px solid #e4bd7060;border-radius:25px;background:#0d281fdb;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.gate-star{font-size:45px;display:block;animation:twinkle 2s ease-in-out infinite}.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:10px;color:var(--gold);font-weight:700}
+.gate-card h1{font:600 38px 'Playfair Display',serif;margin:15px 0 9px}.gate-card p{color:#d0d8cd;font-size:13px;line-height:1.8}
+.pass-wrap{display:flex;gap:9px;margin-top:25px}.pass-wrap input{min-width:0;flex:1;border:1px solid #d7bd805c;border-radius:12px;padding:14px;background:#fffaf0;text-align:center;letter-spacing:.35em;color:#173b30;outline:none}
+.btn{border:1px solid #e7c77e;background:linear-gradient(135deg,#d7b46d,#f0d99e);color:#26352d;border-radius:999px;padding:13px 22px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px #0003;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#error{height:18px;color:#f0a7a7;font-size:12px;margin:10px 0 0}
+#story{min-height:100vh;display:none;padding:75px 22px 90px;background:radial-gradient(ellipse at 50% 0,#285342,#102b24 65%);text-align:center}
+.story-wrap{max-width:850px;margin:auto}.story-title{font:500 clamp(38px,7vw,66px)/1.1 'Playfair Display',serif;margin:18px 0}.story-title em{color:var(--gold)}
+.story-copy{max-width:690px;min-height:190px;margin:25px auto 35px;color:#e8e9dc;font:italic clamp(17px,2.5vw,21px)/2 'Playfair Display',serif;white-space:pre-line}
+.story-image{width:min(520px,94%);max-height:390px;object-fit:contain;border:7px solid #fff8e9;border-radius:14px;box-shadow:var(--shadow);display:block;margin:24px auto 12px;background:#071a14}
+.image-caption{color:var(--gold);font:italic 17px 'Playfair Display',serif;margin:14px 0 38px}
+#photoReveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s,transform 1.1s}#photoReveal.visible{opacity:1;transform:none}
+.partner-photo{width:min(300px,78vw);height:360px;object-fit:cover;object-position:center;border:7px solid var(--cream);border-radius:180px 180px 18px 18px;box-shadow:var(--shadow);display:block;margin:18px auto}
+.photo-caption{font:italic 25px 'Playfair Display',serif;color:var(--gold);margin:16px auto 30px}
+#treeWorld{display:none;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#285342 0,#102b24 55%,#091f19 100%);padding-bottom:80px}
+.topbar{max-width:1120px;margin:auto;padding:23px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:600 19px 'Playfair Display',serif}.brand span{color:var(--gold)}.topbar small{color:#c5d1c6;font-size:11px;letter-spacing:.1em}
+.hero{text-align:center;padding:42px 20px 30px}.hero h1{font:500 clamp(42px,8vw,76px)/1.06 'Playfair Display',serif;margin:15px 0}.hero h1 em{color:var(--gold)}.hero p{max-width:540px;margin:auto;color:#d0d8cd;font-size:14px;line-height:1.9}
+.tree-section{max-width:1050px;margin:0 auto;padding:20px 18px 65px;text-align:center}.tree-hint{font-size:12px;color:#c5d1c6;margin:0 0 18px}
+.tree-stage{position:relative;width:min(700px,100%);height:640px;margin:0 auto;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.tree-art{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:min(570px,96%);height:570px;filter:drop-shadow(0 18px 24px #061b1580)}
+.tree-art svg{width:100%;height:100%;overflow:visible}
+.tree-trunk{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:58px;height:72px;background:linear-gradient(90deg,#563822,#a4774b 48%,#69472d);border:1px solid #d0a66a55;border-radius:7px 7px 4px 4px;box-shadow:inset 5px 0 8px #fff2,inset -6px 0 8px #0003}
+.star{position:absolute;top:7px;z-index:5;color:#ffe6a0;font-size:62px;text-shadow:0 0 12px #ffe9a8,0 0 34px #f7d47b;animation:twinkle 2.4s infinite}
+.ornaments{position:absolute;inset:72px 2% 48px;z-index:6}
+.ornament{position:absolute;width:49px;height:49px;border:1px solid #fff5d6;border-radius:50%;display:grid;place-items:center;color:#fff8e9;font-size:17px;cursor:pointer;box-shadow:0 8px 14px #071b1470,inset -6px -7px 10px #0005,inset 5px 5px 9px #fff7;transition:filter .25s,box-shadow .25s;transform:translateZ(0);animation:bauble-sway 4.5s ease-in-out infinite;transform-origin:50% -18px}
+.ornament:before{content:"";position:absolute;width:2px;height:17px;background:linear-gradient(#f9e9bd,#c7a45c);left:50%;bottom:calc(100% + 1px);transform:translateX(-50%)}
+.ornament:after{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:11px;height:6px;border:1px solid #f8e7b7;border-bottom:0;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#9d793c,#f6df9a,#9d793c)}
+.ornament:hover{filter:brightness(1.2);box-shadow:0 0 24px #f7d47b99,inset -6px -7px 10px #0004,inset 5px 5px 9px #fff8}
+.ornament.red{background:radial-gradient(circle at 29% 22%,#ffb4a4 0,#d64d56 26%,#842638 76%)}
+.ornament.gold{background:radial-gradient(circle at 29% 22%,#fff7c8 0,#e4bb65 28%,#9d6c2c 78%)}
+.ornament.cream{background:radial-gradient(circle at 29% 22%,#fffef0 0,#e7d9b3 32%,#9e8963 82%);color:#72512c}
+.ornament.blue{background:radial-gradient(circle at 29% 22%,#d0f2dc 0,#62a98e 30%,#1b5948 80%)}
+.ornament.bell{width:48px;height:47px;border-radius:48% 48% 42% 42%;background:linear-gradient(110deg,#8e642c,#f8d98a 38%,#b37d31 70%,#71491f);color:#fff3c5;font-size:21px;clip-path:polygon(35% 0,65% 0,67% 12%,78% 19%,85% 35%,91% 72%,100% 83%,100% 91%,0 91%,0 83%,9% 72%,15% 35%,22% 19%,33% 12%);border:0;box-shadow:0 8px 14px #071b1470, inset 0 0 10px #fff7}
+.ornament.bell:after{content:"";position:absolute;top:auto;bottom:-5px;left:50%;width:8px;height:7px;border-radius:50%;background:#f5d88e;border:1px solid #fff0c4}
+@keyframes bauble-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.tree-footnote{font:italic 16px 'Playfair Display',serif;color:#e6d6ac;margin-top:5px}
+.gallery{max-width:1100px;margin:0 auto;padding:25px 22px 75px}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font:500 clamp(32px,5vw,46px) 'Playfair Display',serif;margin:12px 0}.section-head p{font-size:13px;color:#cbd5c9}
+.memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.memory{overflow:hidden;border:1px solid #e3c57b3b;border-radius:16px;background:#17382d;box-shadow:0 10px 28px #061b153d}.memory-photo{aspect-ratio:4/3;background:#0b2119}.memory-photo img{width:100%;height:100%;object-fit:cover;display:block}.memory:nth-child(5) .memory-photo,.memory:nth-child(7) .memory-photo,.memory:nth-child(9) .memory-photo,.memory:nth-child(10) .memory-photo{aspect-ratio:4/4.6}
+.memory-copy{padding:16px 18px 19px;text-align:left}.memory-num{font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}.memory h3{font:500 20px 'Playfair Display',serif;margin:7px 0 0;color:var(--cream)}
+footer{text-align:center;padding:38px 20px 52px;color:#b9c9bd;font-size:11px;letter-spacing:.08em}footer b{color:var(--gold)}
+#letterModal{position:fixed;inset:0;z-index:60;background:#03130fd9;display:none;place-items:center;padding:20px;backdrop-filter:blur(7px)}#letterModal.open{display:grid}
+.letter-card{position:relative;width:min(570px,100%);max-height:85vh;overflow:auto;background:linear-gradient(150deg,#fff9e9,#f3e6ca);color:#344237;border-radius:20px;padding:34px 30px 30px;box-shadow:var(--shadow);border:1px solid #e7c77e;text-align:center}
+.letter-card .eyebrow{color:#9a7137}.letter-card h2{font:500 clamp(27px,5vw,38px) 'Playfair Display',serif;margin:13px 0 20px}.letter-body{font:italic 17px/2 'Playfair Display',serif;white-space:pre-line;text-align:left;color:#5a5b4d}.close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#786b52;font-size:26px;cursor:pointer}
+@keyframes twinkle{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.1);filter:brightness(1.35)}}
+@media(max-width:650px){.gate-card{padding:34px 22px}.pass-wrap{flex-direction:column}.topbar{padding:18px}.topbar small{font-size:9px}.tree-stage{height:540px}.tree-art{height:500px;width:min(500px,105%)}.ornaments{transform:scale(.9);transform-origin:center center}.star{top:2px}.memories{grid-template-columns:1fr}.memory{max-width:520px;width:100%;margin:auto}.memory-photo{aspect-ratio:4/3!important}.memory-photo img{object-fit:cover}.letter-card{padding:32px 22px 25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div id="gate"><div class="gate-card"><span class="gate-star">✦</span><div class="eyebrow">a little christmas secret</div><h1>Our First Christmas Together</h1><p>A tiny world filled with memories, little letters, and all the love I wish I could wrap into one gift.</p><form class="pass-wrap" id="passForm"><input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Our secret PIN" autocomplete="off"><button class="btn" type="submit">Unlock ♡</button></form><div id="error" aria-live="polite"></div></div></div>
+
+<section id="story">
+ <div class="story-wrap">
+  <div class="eyebrow">before the christmas lights</div>
+  <h1 class="story-title">Where It <em>All Began</em></h1>
+  <div class="story-copy" id="storyText"></div>
+  <div class="eyebrow">the beginning of us</div>
+  <img class="story-image" src="assets/01-first-conversation.jpeg" alt="Our first conversation in Growtopia">
+  <p class="image-caption">Our first conversation ♡</p>
+  <div id="photoReveal">
+   <div class="eyebrow">and then, there was you</div>
+   <img class="partner-photo" src="assets/05-flowers-with-her.webp" alt="A favorite photo of you">
+   <p class="photo-caption">Who knew a little game would lead me to you?</p>
+   <button class="btn" id="enterTree">Enter Our Christmas World ♡</button>
+  </div>
+ </div>
+</section>
+
+<div id="treeWorld">
+ <header class="topbar"><div class="brand">our little <span>christmas corner ♡</span></div><small>MADE WITH LOVE · DECEMBER</small></header>
+ <section class="hero"><div class="eyebrow">a little gift from my heart</div><h1>Our First <em>Christmas</em><br>Together</h1><p>Every ornament holds a letter. Every letter holds a feeling I hope you never forget. Pick one, my love.</p></section>
+ <section class="tree-section">
+  <div class="eyebrow">12 little letters, just for you</div>
+  <h2 style="font:500 32px 'Playfair Display',serif;margin:10px 0 8px">The Christmas Memory Tree</h2>
+  <p class="tree-hint">Tap any ornament to open a little piece of my heart ♡</p>
+  <div class="tree-stage">
+   <div class="star">★</div>
+   <div class="tree-art" aria-hidden="true">
+    <svg viewBox="0 0 560 570" role="presentation">
+     <defs>
+      <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#397d59"/><stop offset=".48" stop-color="#20583e"/><stop offset="1" stop-color="#103d2e"/></linearGradient>
+      <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3d865c"/><stop offset=".5" stop-color="#286a49"/><stop offset="1" stop-color="#174a36"/></linearGradient>
+      <linearGradient id="goldGarland"><stop stop-color="#a97a37"/><stop offset=".5" stop-color="#f3d78d"/><stop offset="1" stop-color="#a97a37"/></linearGradient>
+     </defs>
+     <path d="M280 35 C260 78 235 104 192 142 C225 136 247 145 260 154 C213 178 170 215 120 255 C164 246 195 255 218 270 C162 304 112 356 58 402 C132 387 183 399 224 421 C182 455 145 488 112 521 L448 521 C415 488 378 455 336 421 C377 399 428 387 502 402 C448 356 398 304 342 270 C365 255 396 246 440 255 C390 215 347 178 300 154 C313 145 335 136 368 142 C325 104 300 78 280 35Z" fill="url(#pine)" stroke="#4b9166" stroke-opacity=".45" stroke-width="3"/>
+     <path d="M280 91 C244 147 201 180 158 220 C204 210 235 221 258 237 C207 278 164 321 119 365 C184 348 229 363 258 382 C225 414 197 445 172 476 L388 476 C363 445 335 414 302 382 C331 363 376 348 441 365 C396 321 353 278 302 237 C325 221 356 210 402 220 C359 180 316 147 280 91Z" fill="url(#pineLight)" opacity=".98"/>
+     <path d="M280 166 C244 215 213 244 183 278 C220 271 247 282 269 298 C237 329 210 358 184 389 C223 380 252 391 280 408 C308 391 337 380 376 389 C350 358 323 329 291 298 C313 282 340 271 377 278 C347 244 316 215 280 166Z" fill="#347a50"/>
+     <path d="M280 40 C232 103 173 148 125 204 C183 181 220 195 257 220 C202 269 143 324 83 378 C158 354 210 371 257 403 C224 434 197 465 169 501" fill="none" stroke="url(#goldGarland)" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+     <path d="M280 40 C328 103 387 148 435 204 C377 181 340 195 303 220 C358 269 417 324 477 378 C402 354 350 371 303 403 C336 434 363 465 391 501" fill="none" stroke="url(#goldGarland)" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+     <g fill="#f8df9a"><circle cx="201" cy="157" r="3"/><circle cx="359" cy="157" r="3"/><circle cx="143" cy="293" r="3"/><circle cx="417" cy="293" r="3"/><circle cx="205" cy="414" r="3"/><circle cx="355" cy="414" r="3"/></g>
+    </svg>
+   </div>
+   <div class="tree-trunk"></div>
+   <div class="ornaments" id="ornaments"></div>
+  </div>
+  <p class="tree-footnote">No matter the distance, you are always close to my heart.</p>
+ </section>
+ <section class="gallery" id="memories">
+  <div class="section-head"><div class="eyebrow">little moments i keep close</div><h2>Our Memories</h2><p>Ten little pieces of a story that means so much to me.</p></div>
+  <div class="memories">
+   <article class="memory"><div class="memory-photo"><img src="assets/01-first-conversation.jpeg" alt="Our first conversation in Growtopia" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 01</div><h3>Our First Conversation ♡</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/02-first-hangout.jpeg" alt="Our first hangout" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 02</div><h3>First Hangout with You 🤍</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/03-mcd.jpeg" alt="The first McDonald's I brought you" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 03</div><h3>First Time I Brought You McD 🤍</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/04-distance.jpeg" alt="The distance between us" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 04</div><h3>Hate the Distance :(</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/05-flowers-with-her.webp" alt="You holding flowers" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 05</div><h3>A Moment with You 🤍</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/06-first-bouquet.jpeg" alt="The first bouquet I brought for you" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 06</div><h3>First Bouquet I Brought for You 🤍</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/07-selfie.jpeg" alt="Your selfie" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 07</div><h3>One of My Favorite Views</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/08-world.jpeg" alt="Our Growtopia world" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 08</div><h3>Show the World That You Mean So Much to Me 🤍</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/09-glasses.jpeg" alt="Your selfie with glasses" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 09</div><h3>Pretty in Every Little Way</h3></div></article>
+   <article class="memory"><div class="memory-photo"><img src="assets/10-closeup.jpeg" alt="A close-up selfie" loading="lazy"></div><div class="memory-copy"><div class="memory-num">Memory 10</div><h3>And Still, My Favorite Face ♡</h3></div></article>
+  </div>
+ </section>
+ <footer>made with <b>♡</b> for you · my favorite christmas miracle</footer>
+</div>
+
+<div id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="letter-card"><button class="close" id="closeLetter" aria-label="Close">×</button><div class="eyebrow">a letter from my heart</div><h2 id="letterTitle"></h2><div class="letter-body" id="letterBody"></div></div></div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%4===0?'✦':'❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f);}
+const story=`It all started in a little world called Growtopia.\\n\\nI never expected that a simple conversation in a game would lead me to someone who would become so special to me. At first, we were just two people sharing messages, laughs, and little moments. Somehow, those little conversations became something I looked forward to every day.\\n\\nI didn't know it back then, but that was the beginning of our story. Who knew a little game could lead me to you? And now, here we are, making memories I wish could last forever. ♡`;
+document.getElementById('passForm').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('password').value==='0822'){const g=document.getElementById('gate');g.style.opacity='0';g.style.visibility='hidden';setTimeout(()=>{g.style.display='none';document.getElementById('story').style.display='block';window.scrollTo(0,0);typeStory();},700);}else{document.getElementById('error').textContent='That is not our little secret. Try again, love ♡';document.getElementById('password').value='';}});
+function typeStory(){const el=document.getElementById('storyText');let i=0;const tick=()=>{if(i<story.length){el.textContent+=story[i++];setTimeout(tick,23);}else{setTimeout(()=>document.getElementById('photoReveal').classList.add('visible'),650);}};tick();}
+document.getElementById('enterTree').addEventListener('click',()=>{document.getElementById('story').style.display='none';document.getElementById('treeWorld').style.display='block';window.scrollTo(0,0);});
+
+const letters=[
+['Our First Christmas','Even though this is our first Christmas together in this way, I hope it becomes one of the little memories we will always keep. I may not be beside you to hold your hand right now, but my heart is celebrating with you. If I could wrap one thing and put it under your tree, it would be all the love I have for you. Merry Christmas, my favorite person. ♡'],
+['You Mean More Than You Know','Sometimes, I wish you could see yourself through my eyes. Maybe then you would understand how important you are to me. You are not just someone I love; you are someone whose existence has become a meaningful part of my life. You make ordinary days feel special, and even from miles away, you somehow make me feel less alone. Having you in my life is something I will never take for granted. Thank you for being you, and thank you for existing. You matter to me more than words could ever explain. ♡'],
+['My Favorite Person','Out of all the people I could have met, I am so grateful that life somehow brought me to you. You have become the person I want to tell my little stories to, the person I look forward to hearing from, and the person who makes my heart feel warm without even trying. You are my favorite person, in the quiet moments and in the loud ones too.'],
+['If I Could Give You One Thing','If I could give you one thing, it would be the ability to see yourself the way I see you. I wish you could notice how lovely your smile is, how much warmth you bring, and how precious you are. I hope you never question whether you deserve good things. You do. Always.'],
+['Little Things I Love About You','I love the little things: the way you talk, your random stories, your expressions, your laughter, and all the tiny details you might not even notice about yourself. Maybe they seem ordinary to you, but to me they are pieces of you that I get to adore. It is never just one big thing. It is a thousand little things that make you, you.'],
+['Our Little Memories','From that first conversation in Growtopia to every small moment that came after, I keep our memories close. They remind me that something beautiful can begin in the most unexpected place. I hope we keep collecting moments together: silly ones, quiet ones, unforgettable ones, and even the ordinary days that become special just because we share them.'],
+['Distance Means Nothing','I will not pretend that distance is always easy. There are moments when I wish I could simply be next to you, bring you something warm, or hold you when you need it. But distance does not make you less important to me. It only reminds me how much I look forward to the day when the space between us is no longer there. Until then, you are always close to my heart.'],
+['For Your Bad Days','On the days when everything feels too heavy, please remember that you do not have to be perfect to be loved. You are allowed to feel tired, to take a break, and to have days when you do not feel like yourself. I hope you are gentle with your heart. Even when I cannot be there physically, I am always cheering for you. You are not alone in this.'],
+['My Christmas Wish','My Christmas wish is not for something expensive or impossible. I wish for your happiness, your health, your peace, and more reasons for you to smile. I wish that life treats you kindly, that your dreams find their way to you, and that we get many more chances to make beautiful memories together.'],
+['To More Monthsaries','Here is to every little milestone we have celebrated and every one still waiting for us. I do not need every day to be perfect. I just want us to keep choosing each other, learning each other, and growing together. One month at a time, one memory at a time. I am excited for all the little anniversaries still ahead.'],
+['The Day I Met You','I did not know that one ordinary day could become the beginning of something this meaningful. I did not know that a person I met through a game would become someone I would care about this much. Looking back, I am glad I said hello, glad our paths crossed, and glad our story started exactly where it did.'],
+['My Favorite Christmas Gift','If someone asked me what my favorite gift is, I would not need to think for long. It is not something I can put in a box or tie with a ribbon. It is you: your presence, your trust, your affection, and all the moments we get to share. Thank you for being part of my life. You are a gift I never want to take for granted. ♡']
+];
+const positions=[[50,4],[31,18],[69,18],[19,37],[43,34],[79,39],[30,55],[61,53],[13,69],[47,70],[77,68],[50,84]];
+const ornaments=document.getElementById('ornaments');
+letters.forEach((letter,i)=>{const b=document.createElement('button');const style=['red','gold','blue','cream','bell','red','gold','bell','blue','cream','bell','red'][i];b.className='ornament '+style;b.style.left=`calc(${positions[i][0]}% - 24px)`;b.style.top=`calc(${positions[i][1]}% - 24px)`;b.textContent=style==='bell'?'✧':'✦';b.style.animationDelay=(i%4)*-.55+'s';b.setAttribute('aria-label','Open letter: '+letter[0]);b.addEventListener('click',()=>{document.getElementById('letterTitle').textContent=letter[0];document.getElementById('letterBody').textContent=letter[1];document.getElementById('letterModal').classList.add('open');});ornaments.appendChild(b);});
+const modal=document.getElementById('letterModal');document.getElementById('closeLetter').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+</script>
+</body></html>
